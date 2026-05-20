@@ -1,23 +1,80 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
 import Servicios from "../components/Servicios.astro";
+import Filosofia from "../components/Filosofia.astro";
+import Planes from "../components/Planes.astro";
+import Resultados from "../components/Resultados.astro";
+import Autoridad from "../components/Autoridad.astro";
 import Beneficios from "../components/Beneficios.astro";
-import Nosotros from "../components/Nosotros.astro";
 import Contacto from "../components/Contacto.astro";
-import Equipo from "../components/Equipo.astro";
+import About from "../components/About.astro";
+import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 
+
+import CTA from "../components/CTA.astro";
+const { title } = Astro.props;
+import "../styles/global.css";
 ---
- 
-<MainLayout title="Vixion Consultores">
-  <Navbar />
-  <Hero />
-  <Servicios />
-  <Beneficios />
-  <Nosotros />
-  <Equipo />
-  <Contacto />
-  <Footer />
-</MainLayout>
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <link rel="icon" type="image/png" href="Logo vixion2.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+    <!-- Google Tag -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-18023311044');
+    </script>
+  </head>
+<Navbar />
+
+<body >
+    <Hero />
+    <About />
+    <Servicios />
+    <Filosofia />
+     <Footer />
+
+<a href="https://wa.me/52TU_NUMERO?text=Hola,%20quiero%20agendar%20una%20llamada%20para%20el%20Sistema%20De%20Cero%20a%20Pro"
+   target="_blank"
+   class="fixed bottom-6 right-6 z-[9999] flex items-center gap-3">
+
+  <!-- Burbuja -->
+  <div class="bg-white text-gray-800 text-sm px-4 py-2 rounded-full shadow-lg animate-fadeIn">
+    📅 Agenda aquí
+  </div>
+
+  <!-- Botón -->
+  <div class="relative">
+    
+    <!-- Efecto pulse -->
+    <span class="absolute inset-0 rounded-full bg-green-400 opacity-70 animate-ping"></span>
+
+    <!-- Botón principal -->
+    <div class="relative bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition transform hover:scale-110">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.91 11.91 0 0012.01 0C5.38 0 .01 5.37.01 12c0 2.11.55 4.16 1.6 5.97L0 24l6.2-1.62A11.94 11.94 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.2-3.48-8.52z"/>
+      </svg>
+    </div>
+
+  </div>
+</a>
+
+
+  </body>
+ </html>
